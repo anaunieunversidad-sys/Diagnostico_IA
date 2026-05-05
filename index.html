@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S21 · Diagnóstico técnico-económico de integración IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">M4-S26 / S21 · Integración de IA generativa</p>
+      <h1>Diagnóstico técnico-económico de integración IA</h1>
+      <p>Aplicación estática para analizar una integración de IA en atención al cliente B2B, comparar alternativas y preparar una decisión defendible.</p>
+    </div>
+    <div class="badge">GitHub Pages ready</div>
+  </header>
+
+  <main>
+    <section class="card" id="caso">
+      <h2>1. Caso</h2>
+      <p>Una empresa mediana de servicios B2B quiere usar IA generativa para resumir tickets, sugerir respuestas, buscar información en documentos internos y clasificar urgencias. La IA no responde directamente al cliente: el agente humano revisa y valida.</p>
+      <div class="grid two">
+        <div>
+          <h3>Sistemas conectados</h3>
+          <ul>
+            <li>CRM: datos de cliente y seguimiento.</li>
+            <li>ERP: contratos, pedidos y facturación.</li>
+            <li>Portal de tickets: texto, prioridad y estado.</li>
+            <li>Base documental: guías y procedimientos internos.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Restricciones</h3>
+          <ul>
+            <li>No usar datos reales ni credenciales.</li>
+            <li>Revisión humana obligatoria.</li>
+            <li>Trazabilidad alta y protección PII.</li>
+            <li>La decisión debe justificar costes, riesgos y controles.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="datos">
+      <h2>2. Datos de entrada</h2>
+      <form id="inputForm" class="grid form-grid">
+        <label>Tickets mensuales<input id="tickets" type="number" value="12000" min="0"></label>
+        <label>Consultas IA por ticket<input id="consultas" type="number" value="2" min="0" step="0.1"></label>
+        <label>Tokens entrada / consulta<input id="tokensIn" type="number" value="2500" min="0"></label>
+        <label>Tokens salida / consulta<input id="tokensOut" type="number" value="600" min="0"></label>
+        <label>Tiempo actual / ticket (min)<input id="tiempoActual" type="number" value="12" min="0" step="0.1"></label>
+        <label>Tiempo esperado con IA (min)<input id="tiempoIA" type="number" value="8" min="0" step="0.1"></label>
+        <label>Coste hora soporte (€)<input id="costeHora" type="number" value="22" min="0" step="0.1"></label>
+        <label>Latencia máxima deseada (s)<input id="latencia" type="number" value="4" min="0" step="0.1"></label>
+      </form>
+      <button id="calcularBtn">Calcular resultados</button>
+    </section>
+
+    <section class="card" id="resultados">
+      <h2>3. Resultados calculados</h2>
+      <div class="kpis">
+        <article><span id="resConsultas">24.000</span><small>consultas IA/mes</small></article>
+        <article><span id="resIn">60.000.000</span><small>tokens entrada/mes</small></article>
+        <article><span id="resOut">14.400.000</span><small>tokens salida/mes</small></article>
+        <article><span id="resAhorro">17.600 €</span><small>ahorro humano bruto</small></article>
+      </div>
+      <p class="note">El ahorro es bruto: todavía habría que restar coste de IA, revisión, mantenimiento, seguridad y posibles errores.</p>
+    </section>
+
+    <section class="card" id="matriz">
+      <h2>4. Matriz comparativa</h2>
+      <table>
+        <thead><tr><th>Criterio</th><th>API externa</th><th>Cloud gestionado</th><th>Mejor opción</th></tr></thead>
+        <tbody>
+          <tr><td>Coste inicial</td><td>Bajo, pago por uso.</td><td>Medio, requiere configuración.</td><td>API externa</td></tr>
+          <tr><td>Coste al escalar</td><td>Variable y menos controlable.</td><td>Más gobernable con políticas y monitorización.</td><td>Cloud gestionado</td></tr>
+          <tr><td>Facilidad de implantación</td><td>Muy rápida para piloto.</td><td>Más compleja al inicio.</td><td>API externa</td></tr>
+          <tr><td>Protección de datos</td><td>Menor control si los datos salen del perímetro.</td><td>Mejor integración con IAM, logging y políticas.</td><td>Cloud gestionado</td></tr>
+          <tr><td>Trazabilidad</td><td>Depende del proveedor y del diseño propio.</td><td>Mejor para auditoría centralizada.</td><td>Cloud gestionado</td></tr>
+          <tr><td>Latencia</td><td>Variable por red/proveedor.</td><td>Más controlable por región y arquitectura.</td><td>Cloud gestionado</td></tr>
+          <tr><td>Dependencia proveedor</td><td>Alta dependencia de API/modelo.</td><td>Alta dependencia cloud, pero más integrable.</td><td>Cloud gestionado</td></tr>
+          <tr><td>Control técnico</td><td>Limitado.</td><td>Mayor control sobre permisos, datos y operación.</td><td>Cloud gestionado</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="raid">
+      <h2>5. Mini-RAID</h2>
+      <table>
+        <thead><tr><th>Tipo</th><th>Elemento identificado</th><th>Impacto</th><th>Acción propuesta</th></tr></thead>
+        <tbody>
+          <tr><td>Riesgo</td><td>PII en tickets enviada al modelo o guardada en logs.</td><td>Alto</td><td>Masking, RBAC, retención limitada y auditoría.</td></tr>
+          <tr><td>Supuesto</td><td>La IA reduce 4 minutos por ticket sin bajar calidad.</td><td>Medio</td><td>Validar en piloto con AHT, CSAT y revisión humana.</td></tr>
+          <tr><td>Incidencia</td><td>Documentación interna puede estar desactualizada.</td><td>Alto</td><td>Asignar owner documental y controles de frescura.</td></tr>
+          <tr><td>Dependencia</td><td>Integración con CRM, ERP, portal de tickets e identidad cloud.</td><td>Alto</td><td>Contratos API, responsables por sistema y plan de fallback.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="decision">
+      <h2>6. Decisión final</h2>
+      <p><strong>Recomendación:</strong> elegir una <strong>plataforma cloud gestionada</strong> para el piloto. Aunque tiene mayor complejidad inicial que una API externa, ofrece mejor trazabilidad, control de acceso, integración con sistemas corporativos y protección de datos personales.</p>
+      <p>El piloto será exitoso si reduce el tiempo medio por ticket de 12 a 8 minutos, mantiene la calidad percibida, evita incidentes PII y permite auditar qué datos se usaron para cada sugerencia.</p>
+      <button id="copiarBtn">Copiar resumen de entrega</button>
+      <textarea id="resumen" rows="10" readonly></textarea>
+    </section>
+  </main>
+
+  <footer>
+    <p>Uso responsable: no introducir datos personales reales, claves API ni información confidencial.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
